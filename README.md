@@ -5,9 +5,11 @@
 
 ## Objective
 The goal of this assignment is to solve 10 different algorithmic problems using only recursion in Java language. Using loops is forbidden(`for`, `while`, `do-while`).
-<img width="837" height="1463" alt="Снимок экрана_20260322_225127-1" src="https://github.com/user-attachments/assets/43c19f15-e883-450c-bcc2-d9c7513445dd" />
-<img width="838" height="1802" alt="Снимок экрана_20260322_225109" src="https://github.com/user-attachments/assets/a09fdf5e-9195-46cd-a038-dcbc2afbe808" />
 <img width="858" height="1848" alt="Снимок экрана_20260322_224925-1" src="https://github.com/user-attachments/assets/ad787873-f319-467a-9796-e9378158c5a1" />
+<img width="838" height="1802" alt="Снимок экрана_20260322_225109" src="https://github.com/user-attachments/assets/a09fdf5e-9195-46cd-a038-dcbc2afbe808" />
+<img width="837" height="1463" alt="Снимок экрана_20260322_225127-1" src="https://github.com/user-attachments/assets/43c19f15-e883-450c-bcc2-d9c7513445dd" />
+
+
 
 
 ---
