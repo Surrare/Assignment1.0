@@ -5,62 +5,86 @@ public class Main {
     public static void main(String[] args) {
         Scanner scan = new Scanner(System.in);
 
-        // task 1
-        System.out.println("Enter number for task 1:");
+        // Task 1
+        System.out.println("Task 1");
+        System.out.print("enter:");
         int n1 = scan.nextInt();
         printDigits(n1);
 
-        // task 2
-        System.out.println("Task 2: average of array");
-        int[] arr1 = {3, 2, 4, 1};
-        double avg = findAverage(arr1, 0, 0);
-        System.out.println("Average is: " + avg);
+        // Task 2
+        System.out.println("\nTask 2");
+        System.out.print("Entry1:");
+        int size2fish = scan.nextInt();
+        int[] arr2 = new int[size2fish];
+        System.out.print("Entry2 (elements separated by space):");
+        fillArray(scan, arr2, 0); // Recursive input
+        double avg = findAverage(arr2, 0, 0);
+        System.out.println("Average is:" + avg);
 
-        // task 3
-        System.out.println("Enter number to check prime:");
+        // Task 3
+        System.out.println("\nTask 3");
+        System.out.print("Enter for prime/check:");
         int n3 = scan.nextInt();
         String primeResult = checkPrime(n3, 2);
         System.out.println(primeResult);
 
-        // task 4
-        System.out.println("Enter number for factorial:");
+        // Task 4
+        System.out.println("\nTask 4");
+        System.out.print("Enter:");
         int n4 = scan.nextInt();
         int fact = findFactorial(n4);
-        System.out.println(fact);
+        System.out.println("Factorial is:" + fact);
 
-        // task 5
-        System.out.println("Enter number for fibonacci:");
+        // Task 5
+        System.out.println("\nTask 5");
+        System.out.print("Enter");
         int n5 = scan.nextInt();
-        System.out.println(findFib(n5));
+        System.out.println("Fibonacci number:" + findFib(n5));
 
-        // task 6
-        System.out.println("Enter a and n for power:");
+        // Task 6
+        System.out.println("\nTask 6");
+        System.out.print("Enter base (a) and exponent (n):");
         int a = scan.nextInt();
         int b = scan.nextInt();
-        System.out.println(findPower(a, b));
+        System.out.println("Result:" + findPower(a, b));
 
-        // task 7
-        System.out.println("Task 7: reverse array");
-        int[] arr2 = {1, 4, 6, 2};
-        reverseArray(arr2, 0);
+        // Task 7
+        System.out.println("\nTask 7");
+        System.out.print("Enter number of max elements of arr7:");
+        int size7 = scan.nextInt();
+        int[] arr7 = new int[size7];
+        System.out.print("Enter the elements:");
+        fillArray(scan, arr7, 0); // Recursive input
+        System.out.print("Reversed array:");
+        reverseArray(arr7, 0);
         System.out.println();
 
-        // task 8
-        System.out.println("Enter string to check digits:");
-        String str1 = scan.next();
-        System.out.println(checkAllDigits(str1, 0));
+        // Task 8
+        System.out.println("\nTask 8");
+        System.out.print("impostorcheck:");
+        String str8 = scan.next();
+        System.out.println("Result:" + checkAllDigits(str8, 0));
 
-        // task 9
-        System.out.println("Enter string to count characters:");
-        String str2 = scan.next();
-        int count = countChars(str2);
-        System.out.println(count);
+        // Task 9
+        System.out.println("\nTask 9");
+        System.out.print("Enter string:");
+        String str9 = scan.next();
+        int count = countChars(str9);
+        System.out.println("Total characters:" + count);
 
-        // task 10
-        System.out.println("Enter two numbers for GCD:");
+        // Task 10
+        System.out.println("\nTask 10");
+        System.out.print("Enter two numbers for GCD:");
         int num1 = scan.nextInt();
         int num2 = scan.nextInt();
-        System.out.println(gcd(num1, num2));
+        System.out.println("GCD is:" + gcd(num1, num2));
+    }
+
+    public static void fillArray(Scanner scan, int[] arr, int index) {
+        if (index < arr.length) {
+            arr[index] = scan.nextInt();
+            fillArray(scan, arr, index + 1);
+        }
     }
 
     // Task 1
@@ -79,16 +103,16 @@ public class Main {
             double finalAvg = (double) sum / arr.length;
             return finalAvg;
         } else {
-            sum = sum + arr[i]; // add to sum
+            sum = sum + arr[i];
             return findAverage(arr, i + 1, sum);
         }
     }
 
     // Task 3
     public static String checkPrime(int num, int div) {
-        if (num == 1 || num == 0) {
+        if (num <= 1) {
             return "Composite";
-        } else if (div == num) { // checked all numbers up to num
+        } else if (div == num) {
             return "Prime";
         } else if (num % div == 0) {
             return "Composite";
@@ -102,8 +126,7 @@ public class Main {
         if (num == 0 || num == 1) {
             return 1;
         } else {
-            int result = num * findFactorial(num - 1);
-            return result;
+            return num * findFactorial(num - 1);
         }
     }
 
@@ -130,7 +153,7 @@ public class Main {
     // Task 7
     public static void reverseArray(int[] arr, int index) {
         if (index < arr.length) {
-            reverseArray(arr, index + 1); // go to next
+            reverseArray(arr, index + 1);
             System.out.print(arr[index] + " ");
         }
     }
@@ -141,7 +164,6 @@ public class Main {
             return "Yes";
         } else {
             char c = str.charAt(index);
-            // check if it is a number
             if (Character.isDigit(c)) {
                 return checkAllDigits(str, index + 1);
             } else {
@@ -155,7 +177,6 @@ public class Main {
         if (str.equals("")) {
             return 0;
         } else {
-            // cut the first letter off
             String newStr = str.substring(1);
             return 1 + countChars(newStr);
         }
